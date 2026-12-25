@@ -48,12 +48,12 @@ export default function MemberDetail({
         }
 
         const data = await getMemberById(memberId);
-        console.log(
+       /* console.log(
           "MemberDetails - MemberID:",
           memberId,
           "Member Data:",
           data,
-        );
+        );*/
 
         setMember(data);
       } catch (error) {
@@ -68,7 +68,7 @@ export default function MemberDetail({
     const fetchDivisionName = async () => {
       const data = await getDivisionNameById(member.user_fromdivision);
       setDivName(data.div_name);
-      console.log("Division Name:", data.div_name);
+     // console.log("Division Name:", data.div_name);
     };
     fetchDivisionName();
   }, [member?.user_fromdivision]);
