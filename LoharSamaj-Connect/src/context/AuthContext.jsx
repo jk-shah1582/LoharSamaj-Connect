@@ -12,7 +12,7 @@ export function AuthProvider({ children }) {
 
   // login function
   const login = (id, type, member_id,photo, name) => {
-    console.log("Login called with:", { id, type,  member_id, photo, name });
+   // console.log("Login called with:", { id, type,  member_id, photo, name });
     const roleMap = {
       user: "Community User",
       admin: "Committee Member",

@@ -20,15 +20,14 @@ export default function Login() {
   const { login } = useAuth();
 
   const handleLogin = async (values) => {
-    console.log(values);
+    //console.log(values);
     // Later: Supabase login here
 
     try {
       const userInfo = await signInUser(values);
       const userRoleInfo = await getUserRoleById(userInfo.user.id);
       const memberId = await getMemberIdByUserId(userInfo.user.id);
-      console.log("User info:", userInfo);
-      console.log("User role info:", userRoleInfo);
+     
       login(
         userInfo.user.id,
         userRoleInfo.user_role,

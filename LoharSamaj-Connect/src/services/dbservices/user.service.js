@@ -22,7 +22,7 @@ export const getUserRoleById = async (userId) => {
 };
 
 export const getUserProfileWTById = async (userId) => {
-  console.log(`Fetching profile for User ID: ${userId}`);
+  //console.log(`Fetching profile for User ID: ${userId}`);
   const { data, error } = await supabase
     .from("member_profile_withtranslation")
     .select(`*`)
@@ -35,12 +35,12 @@ export const getUserProfileWTById = async (userId) => {
     console.log("No profile found for the given User ID.");
     return null;
   }
-  
+  //console.log(`Profile data for User ID: ${userId}`, data);
   return data;
 };
 
 export const getUserProfileById = async (userId) => {
-  console.log(`Fetching profile for User ID: ${userId}`);
+  //console.log(`Fetching profile for User ID: ${userId}`);
   const { data, error } = await supabase
     .from("member_profile")
     .select(`*`)

@@ -26,7 +26,7 @@ export default function Home() {
       const memberId = await getMemberIdByUserId(userId);
       const approvalStatus = await getUserApprovalStatus(userId);
       setUserApprovalStatus(approvalStatus);
-      console.log("User approval status: for user :", userId, approvalStatus);
+     // console.log("User approval status: for user :", userId, approvalStatus);
       const userProfileWT = await getUserProfileWTById(memberId);
       if (userProfileWT && userProfileWT.length > 0) {
         //  setFirstName(userProfileWT[0].user_fname);
