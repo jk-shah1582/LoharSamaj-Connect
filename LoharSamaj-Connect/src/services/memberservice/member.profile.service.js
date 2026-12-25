@@ -41,7 +41,7 @@ export const getMemberBasicInfo = async (from, to) => {
     return nameA.localeCompare(nameB);
   });
 
-  console.log("Sorted members list : ", sortedData);
+ // console.log("Sorted members list : ", sortedData);
   return sortedData;
 };
 
@@ -64,7 +64,7 @@ export const getInactiveMemberInfo = async (from, to, divId) => {
     console.error("ERROR fetching member basic info:", error.message, error);
     return null;
   }
-  console.log("Inactive members : ",data);
+ // console.log("Inactive members : ",data);
   return data;
 };
 
@@ -124,7 +124,7 @@ export const getMemberIdByUserId = async (userId) => {
 }
 
 export const getMemberNameById = async (memberId) => {
-  console.log(`inside getMemberNameById method for member id: ${memberId}`);
+ // console.log(`inside getMemberNameById method for member id: ${memberId}`);
   const { data, error } = await supabase
     .from("member_profile_withtranslation")
     .select("user_fname, user_mname, user_lname")
@@ -136,9 +136,9 @@ export const getMemberNameById = async (memberId) => {
     console.error("Error fetching member name:", error);
     return null;
   }
-  console.log(`Fetched member name for member ID ${memberId}:`, data);
+ // console.log(`Fetched member name for member ID ${memberId}:`, data);
   const memberName = `${data.user_fname} ${data.user_mname} ${data.user_lname}`;
-  console.log(`Constructed member name: ${memberName}`);
+  // console.log(`Constructed member name: ${memberName}`);
   return memberName;
 }
 
@@ -162,7 +162,7 @@ export const searchMembersByName = async (query) => {
       )
       
     if (error) throw error;
-    console.log("searchMembers - Raw results:", data);
+   // console.log("searchMembers - Raw results:", data);
     return data || [];
   } catch (err) {
     console.error("searchMembers error:", err);
