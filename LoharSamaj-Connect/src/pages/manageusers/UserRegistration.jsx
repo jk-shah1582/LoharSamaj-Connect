@@ -163,16 +163,16 @@ export default function Register({
       };
       let newFamMemberId = null;
       if (isFamilyRegistration) {
-        console.log("Family registration - adding new member profile - with default_family_id:", defaultFamilyId);
-        console.log("Member profile payload:", memberProfilePayload);
+       // console.log("Family registration - adding new member profile - with default_family_id:", defaultFamilyId);
+       // console.log("Member profile payload:", memberProfilePayload);
         // 1️⃣ Add new member profile
         const result = await addProfile("member_profile", {
           ...memberProfilePayload,
           fam_id: defaultFamilyId,
         });
-        console.log("New member_profile added:", result,"ID for new member:", result[0].id);
+        // console.log("New member_profile added:", result,"ID for new member:", result[0].id);
         newFamMemberId = result[0].id; // capture the new member's ID
-        console.log("New member profile added with New Fam member iD:", newFamMemberId);
+        // console.log("New member profile added with New Fam member iD:", newFamMemberId);
       } else {
         // update member profile
         const result = await updateProfile(
@@ -180,13 +180,13 @@ export default function Register({
           userId,
           memberProfilePayload,
         );
-        console.log("Profile updated:", result);
+        // console.log("Profile updated:", result);
       }
       // 2️⃣ Add translation entry (for both family and individual registration)
       let result_en="";
       if (isFamilyRegistration) {
-        console.log("Inside member_profile_withtanslation. Adding translation entry for new family member with New famMemberId:", newFamMemberId);
-        console.log("Payload:", memberTranslationPayload, "FamMemberId:", newFamMemberId);
+       // console.log("Inside member_profile_withtanslation. Adding translation entry for new family member with New famMemberId:", newFamMemberId);
+       // console.log("Payload:", memberTranslationPayload, "FamMemberId:", newFamMemberId);
         //add member to translation table
         result_en = await addProfile("member_profile_withtranslation", {
           ...memberTranslationPayload,
@@ -195,7 +195,7 @@ export default function Register({
         console.log("Member translation added (EN):", result_en);
       } else {
         result_en = await addProfile("member_profile_withtranslation",memberTranslationPayload);
-        console.log("Member translation added (EN):", result_en);
+       // console.log("Member translation added (EN):", result_en);
       }
 
       //If user registration is successful but fail to add user details in translation table then also navigate to login page with alert message

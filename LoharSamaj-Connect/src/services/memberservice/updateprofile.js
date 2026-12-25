@@ -106,14 +106,14 @@ export async function updateLangProfile(
   updatedData,
   langCode,
 ) {
-  console.log(
+ /* console.log(
     "Updating profile for member_id:",
     memberId,
     "with data:",
     updatedData,
     "and langCode:",
     langCode,
-  );
+  );*/
   const { data, error } = await supabase
     .from(table)
     .update(updatedData)
@@ -133,12 +133,12 @@ export async function updateProfilePhoto(
   userId,
   onProgress,
 ) {
-  console.log(
+ /* console.log(
     "Updating profile photo. New path:",
     filePath,
     "Old path:",
     oldPath,
-  );
+  );*/
 
   try {
     // Stage 1: Upload file (0-50%)

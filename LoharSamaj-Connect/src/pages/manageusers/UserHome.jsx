@@ -15,6 +15,7 @@ export default function Home() {
   const { userId, userType, userRole, userName, userPhoto, isAuthenticated, logout, setUserName } =
     useAuth();
   const [userApprovalStatus, setUserApprovalStatus] = useState(null);
+  const [isApprovalLoading, setIsApprovalLoading] = useState(true);
   const handleLogout = async () => {
     await supabase.auth.signOut();
     logout();
@@ -22,31 +23,55 @@ export default function Home() {
   };
 
   useEffect(() => {
+    let isMounted = true;
+
     const loadUser = async () => {
-      const memberId = await getMemberIdByUserId(userId);
-      const approvalStatus = await getUserApprovalStatus(userId);
-      setUserApprovalStatus(approvalStatus);
-     // console.log("User approval status: for user :", userId, approvalStatus);
-      const userProfileWT = await getUserProfileWTById(memberId);
-      if (userProfileWT && userProfileWT.length > 0) {
-        //  setFirstName(userProfileWT[0].user_fname);
-        setUserName(userProfileWT[0].user_fname);
+      if (!userId) {
+        setIsApprovalLoading(false);
+        return;
+      }
+
+      setIsApprovalLoading(true);
+      try {
+        const memberId = await getMemberIdByUserId(userId);
+        const approvalStatus = await getUserApprovalStatus(userId);
+        console.log("User approval status: for user :", userId, approvalStatus);
+
+        if (!isMounted) return;
+        setUserApprovalStatus(approvalStatus);
+
+        const userProfileWT = await getUserProfileWTById(memberId);
+        if (isMounted && userProfileWT && userProfileWT.length > 0) {
+          setUserName(userProfileWT[0].user_fname);
+        }
+      } catch (error) {
+        console.error("Unable to load user approval status:", error);
+      } finally {
+        if (isMounted) setIsApprovalLoading(false);
       }
     };
 
     loadUser();
+
+    return () => {
+      isMounted = false;
+    };
   }, [userId]);
 
   const isApproved = userApprovalStatus === true;
 
   return (
     <div className="min-h-screen w-full flex flex-col bg-white">
-      {isApproved && <ResponsiveHeader />}
+      {!isApprovalLoading && isApproved && <ResponsiveHeader />}
 
       {/* ================= MIDDLE ================= */}
       <main className="flex-1 w-full">
         <div className="max-w-6xl mx-auto px-4 py-8">
-          {isApproved ? (
+          {isApprovalLoading ? (
+            <div className="bg-white rounded-xl shadow-lg p-8 text-center" role="status">
+              <p className="text-gray-600">Checking your registration status...</p>
+            </div>
+          ) : isApproved ? (
             <div className="bg-white rounded-xl shadow-lg p-6">
               {/*userRole === "admin" ? <AdminDashboard /> : <UserDashboard />*/}
               <UserDashboard />
