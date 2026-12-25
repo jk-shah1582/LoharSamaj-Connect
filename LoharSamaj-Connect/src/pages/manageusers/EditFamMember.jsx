@@ -79,7 +79,7 @@ export default function EditFamMember({ onCancel, onSave, famMember }) {
       try {
         const data = await getDivisionList();
         setDivisionList(data);
-        console.log("Division data:", data);
+       // console.log("Division data:", data);
       } catch (err) {
         console.error("Error loading user types:", err.message);
       }
@@ -104,7 +104,7 @@ export default function EditFamMember({ onCancel, onSave, famMember }) {
     const formData = new FormData(event.target);
     const submittedValues = Object.fromEntries(formData.entries());
 
-    console.log("EditFamMember submit values:", submittedValues);
+    //console.log("EditFamMember submit values:", submittedValues);
     try {
       //-------Payloads--------------
       const memberProfilePayload = {
@@ -141,7 +141,7 @@ export default function EditFamMember({ onCancel, onSave, famMember }) {
         famMember.id,
         memberProfilePayload,
       );
-      console.log("Profile updated:", result);
+      // console.log("Profile updated:", result);
 
       //add member to translation table
       const result_en = await updateLangProfile(
@@ -150,9 +150,9 @@ export default function EditFamMember({ onCancel, onSave, famMember }) {
         memberTranslationPayload,
         englishProfile.lang_code,
       );
-      console.log("Member translation added (EN):", result_en);
-      console.log("Member Profile Payload:", memberProfilePayload);
-      console.log("Member Translation Payload:", memberTranslationPayload);
+      // console.log("Member translation added (EN):", result_en);
+      // console.log("Member Profile Payload:", memberProfilePayload);
+      // console.log("Member Translation Payload:", memberTranslationPayload);
     }
     catch (error) {
       console.error("Error in handleSubmit:", error);

@@ -205,7 +205,7 @@ export default function MemberDetail({
                 // <div className="absolute right-0 mt-2 w-48 rounded-md border bg-white shadow-lg z-50">
                 <div className="absolute right-0 mt-2 w-48 rounded-lg bg-white shadow-lg z-50">
                   <ul className="py-1 text-sm">
-                    {/* Edit Profile */}
+                    {/* Edit Profile 
                     {editProfile && (
                       <li>
                         <button
@@ -218,7 +218,7 @@ export default function MemberDetail({
                           Edit Profile
                         </button>
                       </li>
-                    )}
+                    )}*/}
 
                     {/* Register for MatriMoney */}
                     {!["married", "not specified"].includes(maritalStatus) && (

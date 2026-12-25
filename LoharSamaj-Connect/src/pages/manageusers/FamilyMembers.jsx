@@ -13,7 +13,7 @@ export default function FamilyMembers({profileId=null}) {
   const [familyId, setFamilyId] = useState(null);
 
   const fetchFamilyMembers = async () => {
-    console.log("InSide FamilyMemebers - profileID:", profileId);
+   // console.log("InSide FamilyMemebers - profileID:", profileId);
     try {
       let familyIdValue = "";
       if (profileId) {
@@ -24,7 +24,7 @@ export default function FamilyMembers({profileId=null}) {
       setFamilyId(familyIdValue);
       const members = await getFamilyMembers(familyIdValue, userId);
       setFamilyMemberList(members);
-      console.log("FamilyMembers - Fetched family members:", members);
+      //console.log("FamilyMembers - Fetched family members:", members);
     } catch (error) {
       console.error("Error fetching family members:", error);
     }
@@ -39,7 +39,7 @@ export default function FamilyMembers({profileId=null}) {
    /* ✅ IF A Family member IS SELECTED → SHOW THE RIGHT VIEW */
     if (selectedMember) {
       if (selectedAction === "edit") {
-        console.log("FamilyMembers - Selected member for edit:", selectedMember);
+        //console.log("FamilyMembers - Selected member for edit:", selectedMember);
           return (
             <EditFamMember
               famMember={selectedMember}
@@ -56,7 +56,7 @@ export default function FamilyMembers({profileId=null}) {
           );
       }
 
-      console.log("FamilyMembers - Selected member ID for details view:", selectedMember);
+     // console.log("FamilyMembers - Selected member ID for details view:", selectedMember);
       return (
         <MemberDetails
           id={selectedMember}

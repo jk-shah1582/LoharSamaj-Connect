@@ -19,7 +19,7 @@ export const searchMembers = async (query, familyId) => {
       .neq("fam_id", familyId)
       .eq("user_status", true);
     if (error) throw error;
-    console.log("searchMembers - Raw results:", data);
+   // console.log("searchMembers - Raw results:", data);
     return data || [];
   } catch (err) {
     console.error("searchMembers error:", err);
@@ -34,12 +34,12 @@ export const searchMembers = async (query, familyId) => {
  * @param {number|string} newFamilyId - Parent's family_id
  */
 export const updateMemberFamilyId = async (memberId, newFamilyId) => {
-  console.log(
+ /* console.log(
     "updateMemberFamilyId called with memberId:",
     memberId,
     "newFamilyId:",
     newFamilyId,
-  );
+  );*/
   try {
     // 1️⃣ Fetch current family_id
     const { data: member, error: fetchError } = await supabase
@@ -61,7 +61,7 @@ export const updateMemberFamilyId = async (memberId, newFamilyId) => {
       .update({ fam_id: newFamilyId })
       .eq("id", memberId)
       .select(); // returns updated row(s)
-    console.log("Inside update familyid Updated member ", data);
+  //  console.log("Inside update familyid Updated member ", data);
 
     if (updateError) throw updateError;
 
@@ -73,7 +73,7 @@ export const updateMemberFamilyId = async (memberId, newFamilyId) => {
 };
 
 export const getFamilyMembers = async (familyId, userId) => {
-  console.log("getFamilyMembers called with familyId:", familyId, "userId:", userId);
+ // console.log("getFamilyMembers called with familyId:", familyId, "userId:", userId);
   const { data, error } = await supabase
   .from("member_profile")
   .select(`
@@ -86,7 +86,7 @@ export const getFamilyMembers = async (familyId, userId) => {
   if (error) {
     console.error(error);
   }
-  console.log("getFamilyMembers - Raw results:", data);
+ // console.log("getFamilyMembers - Raw results:", data);
   return data;
 };
 
@@ -100,6 +100,6 @@ export async function removeFamilyMemberFromFamily(memberId) {
   if (error) {
     console.error("Error removing family member:", error);
   }
-  console.log("removeFamilyMemberFromFamily - Removed member:", data);
+ // console.log("removeFamilyMemberFromFamily - Removed member:", data);
   return data;
 }
