@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import {
   addEvents,
+  changeEventImpStatus,
   getUpcommingEvents,
   updateEvent,
   deleteEvent,
@@ -113,6 +114,26 @@ export default function EventAdminPage({ onBack }) {
     }
   };
 
+  const handleToggleImportant = async (event) => {
+    const eventImp = !event.event_imp;
+    try {
+      const updatedEvent = await changeEventImpStatus(
+        event.event_id,
+        event.event_imp,
+      );
+      setEvents((prevEvents) =>
+        prevEvents.map((item) =>
+          item.event_id === event.event_id
+            ? { ...item, ...updatedEvent, event_imp: eventImp }
+            : item,
+        ),
+      );
+    } catch (error) {
+      console.error("Error updating event importance:", error);
+      alert("Unable to update event importance. Please try again.");
+    }
+  };
+
   return (
     <div className="space-y-6">
       
@@ -165,6 +186,28 @@ export default function EventAdminPage({ onBack }) {
                       className="text-red-500 hover:text-red-600"
                     >
                       <ImagePlus size={18} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleToggleImportant(event)}
+                      aria-label={
+                        event.event_imp
+                          ? "Mark event as not important"
+                          : "Mark event as important"
+                      }
+                      title={
+                        event.event_imp
+                          ? "Important event"
+                          : "Mark as important"
+                      }
+                      className={`text-2xl font-bold leading-none ${
+                        event.event_imp
+                          ? "text-amber-500"
+                          : "text-gray-400 hover:text-amber-500"
+                      }`}
+                    >
+                      !
                     </button>
 
                     <button
