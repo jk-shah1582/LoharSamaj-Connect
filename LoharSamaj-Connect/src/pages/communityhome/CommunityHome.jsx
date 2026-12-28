@@ -273,7 +273,7 @@ export default function CommunityHome() {
                 <h3 className="text-xl font-semibold text-gray-800 mb-2">
                   ईमेल
                 </h3>
-                <p className="text-gray-600">admin@kvls.com</p>
+                <p className="text-gray-600">kokan.vibhagiy.lohar.samaj@gmail.com</p>
               </div>
 
               {/* Address Card */}
