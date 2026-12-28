@@ -12,14 +12,46 @@ export default function CommunityHome() {
   useEffect(() => {
     const loadEvents = async () => {
       const events = await getPhotosForAllEvents();
+      console.log("Loading events...",events);
       setEvents(events || []);
       setLoading(false);
     };
     loadEvents();
   }, []);
+
+  const importantEvents = events.filter(
+    (event) => event.event_imp === true && event.event_title
+  );
+
   return (
     <>
       <CommunityHeader />
+      <section
+        className="community-announcement overflow-hidden bg-blue-900 py-3 text-white"
+        aria-label="समाजाच्या सूचना"
+      >
+        <div className="community-announcement-track flex w-max items-center hover:[animation-play-state:paused]">
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              className="flex shrink-0 items-center gap-8 px-4"
+              aria-hidden={copy === 1}
+            >
+              {importantEvents.length > 0 ? (
+                importantEvents.map((event, index) => (
+                  <span key={`${copy}-${index}`} className="whitespace-nowrap">
+                    <strong className="font-bold">कार्यक्रम :  {event.event_title}</strong>
+                  </span>
+                ))
+              ) : (
+                <span className="whitespace-nowrap">
+                  कोकण विभागीय लोहार समाज संघ.
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
       {/* <HeroBanner /> */}
       {/* Advertisement Slider with sample ads
       <AdvertisementSlider
@@ -197,7 +229,7 @@ export default function CommunityHome() {
             {/* Image Grid */}
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
               {events &&
-                events.map((event, eventIndex) => {
+                events?.slice(0,4).map((event, eventIndex) => {
                   const photos = event.event_image
                     ?.toString()
                     .split(",")

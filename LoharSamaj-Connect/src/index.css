@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+@keyframes community-announcement-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.community-announcement-track {
+  animation: community-announcement-scroll 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-announcement-track {
+    animation: none;
+  }
+
+  .community-announcement-track > div[aria-hidden="true"] {
+    display: none;
+  }
+}
