@@ -28,11 +28,11 @@ export const getEventPhotos = async (eventId) => {
 export const getPhotosForAllEvents = async () => {
   const { data, error } = await supabase
     .from("event_master")
-    .select("event_image, event_title")
+    .select("event_image, event_title, event_imp")
     .eq("event_status", true)
-    .neq("event_image", null)
+   // .neq("event_image", null)
     .order("event_date", { ascending: true })
-    .limit(4);
+   // .limit(4);
 
   if (error) {
     console.log("Event Photos Error: ", error);

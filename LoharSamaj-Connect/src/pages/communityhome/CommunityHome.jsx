@@ -12,14 +12,46 @@ export default function CommunityHome() {
   useEffect(() => {
     const loadEvents = async () => {
       const events = await getPhotosForAllEvents();
+      console.log("Loading events...",events);
       setEvents(events || []);
       setLoading(false);
     };
     loadEvents();
   }, []);
+
+  const importantEvents = events.filter(
+    (event) => event.event_imp === true && event.event_title
+  );
+
   return (
     <>
       <CommunityHeader />
+      <section
+        className="community-announcement overflow-hidden bg-blue-900 py-3 text-white"
+        aria-label="समाजाच्या सूचना"
+      >
+        <div className="community-announcement-track flex w-max items-center hover:[animation-play-state:paused]">
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              className="flex shrink-0 items-center gap-8 px-4"
+              aria-hidden={copy === 1}
+            >
+              {importantEvents.length > 0 ? (
+                importantEvents.map((event, index) => (
+                  <span key={`${copy}-${index}`} className="whitespace-nowrap">
+                    <strong className="font-bold">कार्यक्रम :  {event.event_title}</strong>
+                  </span>
+                ))
+              ) : (
+                <span className="whitespace-nowrap">
+                  कोकण विभागीय लोहार समाज संघ.
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
       {/* <HeroBanner /> */}
       {/* Advertisement Slider with sample ads
       <AdvertisementSlider
@@ -37,50 +69,57 @@ export default function CommunityHome() {
           id="about"
           className="py-5 bg-gradient-to-b from-gray-50 to-white"
         >
-          <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
-            {/* Image Column */}
-            <div className="relative group">
-              <img
-                src="../../../images/homeImg-01.png"
-                alt="Lohar Samaj"
-                className="w-full h-full object-contain rounded-2xl shadow-2xl transform group-hover:scale-105 transition duration-500"
-              />
-              
+          <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[minmax(0,1fr)_auto] gap-8 items-stretch">
+            {/* Left column: Rangoli floated beside the introduction */}
+            <div className="grid content-start gap-6">
+              <div id="sansthaparichay" className="bg-white/70 backdrop-blur-lg p-6 sm:p-8 rounded-2xl shadow-xl border border-gray-100">
+                <img
+                  src="/images/LS-Rangoli-Latest.jpeg"
+                  alt="LS Rangoli"
+                  className="float-none sm:float-left w-full sm:w-[280px] lg:w-[320px] aspect-square mb-2 sm:mr-6 sm:mb-1 object-cover rounded-xl shadow-md"
+                />
+
+                <h2 className="text-4xl font-bold text-gray-800 mb-6 relative inline-block">
+                  संस्थेचा परिचय
+                  <span className="block w-16 h-1 bg-blue-600 mt-2 rounded-full"></span>
+                </h2>
+
+                <p className="text-gray-600 mb-6 leading-relaxed text-base">
+                  लोहार समाज हा परंपरा, कौशल्य आणि एकात्मतेसाठी ओळखला जाणारा समाज
+                  आहे.<span className="font-semibold text-blue-600"> कोकण विभागीय लोहार समाज संघ मुंबई </span> ही कोकण पट्ट्यातील ५ जिल्ह्यातील जवळपास १८ तालुक्यातील लोहार समाज बांधवांची एक सामाजिक संस्था आहे.
+                  नोव्हेंबर २०२३ रोजी स्थापन झालेल्या या संस्थेने अल्पावधीतच सर्व लोहार समाज बांधवांचा विश्वास संपादन केला. संस्थेने समाजाच्या सर्वांगीण
+                  विकासासाठी विविध सामाजिक आणि शैक्षणिक उपक्रमांचे आयोजन केलेले
+                  आहे:
+                </p>
+
+                <ul className="clear-both mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 text-gray-700">
+                  <li className="flex items-center gap-3">
+                    <span className="text-green-500 text-xl">✔</span>
+                    गुणवंत परंतु आर्थिक दुर्बल विद्यार्थ्यांना शैक्षिणक साहित्य वाटप
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-green-500 text-xl">✔</span>
+                    गरजू कुटुंबांना व्यवसाय वृद्धी साठी मदत
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-green-500 text-xl">✔</span>
+                    समाजातील गुणवंत विद्यार्थी आणि गुणवंत कलावंत यांचा सत्कार
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-green-500 text-xl">✔</span>
+                    सांस्कृतिक परंपरांचे जतन.
+                  </li>
+                </ul>
+              </div>
             </div>
 
-            {/* Content Column */}
-            <div className="bg-white/70 backdrop-blur-lg p-8 rounded-2xl shadow-xl border border-gray-100">
-              <h2 className="text-4xl font-bold text-gray-800 mb-6 relative inline-block">
-                संस्थेचा परिचय
-                <span className="block w-16 h-1 bg-blue-600 mt-2 rounded-full"></span>
-              </h2>
-
-              <p className="text-gray-600 mb-6 leading-relaxed text-base">
-                लोहार समाज हा परंपरा, कौशल्य आणि एकात्मतेसाठी ओळखला जाणारा समाज
-                आहे.<span className="font-semibold text-blue-600">कोकण विभागीय लोहार समाज संघ मुंबई </span> ही कोकण पट्ट्यातील ५ जिल्ह्यातील जवळपास १८ तालुक्यातील लोहार समाज बांधवांची एक सामाजिक संस्था आहे.
-                नोव्हेंबर २०२३ रोजी स्थापन झालेल्या या संस्थेने अल्पावधीतच सर्व लोहार समाज बांधवांचा विश्वास संपादन केला. संस्थेने समाजाच्या सर्वांगीण
-                विकासासाठी विविध सामाजिक आणि शैक्षणिक उपक्रमांचे आयोजन केलेले
-                आहे:
-              </p>
-
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-gray-700">
-                <li className="flex items-center gap-2">
-                  <span className="text-green-500 text-xl">✔</span>
-                  गुणवंत परंतु आर्थिक दुर्बल विद्यार्थ्यांना शैक्षिणक साहित्य वाटप
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-green-500 text-xl">✔</span>
-                  गरजू कुटुंबांना व्यवसाय वृद्धी साठी मदत
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-green-500 text-xl">✔</span>
-                  समाजातील गुणवंत विद्यार्थी आणि गुणवंत कलावंत यांचा सत्कार
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-green-500 text-xl">✔</span>
-                  सांस्कृतिक परंपरांचे जतन.
-                </li>
-              </ul>
+            {/* Right column: portrait pledge image */}
+            <div className="w-fit max-w-full min-h-[560px] lg:min-h-0 mx-auto flex items-center justify-center rounded-2xl bg-white border border-gray-100 shadow-2xl overflow-hidden group">
+              <img
+                src="/images/LS-Pledge.jpeg"
+                alt="Lohar Samaj Pledge"
+                className="h-[560px] max-w-full p-4 object-contain transform group-hover:scale-105 transition duration-500"
+              />
             </div>
           </div>
         </section>
@@ -190,7 +229,7 @@ export default function CommunityHome() {
             {/* Image Grid */}
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
               {events &&
-                events.map((event, eventIndex) => {
+                events?.slice(0,4).map((event, eventIndex) => {
                   const photos = event.event_image
                     ?.toString()
                     .split(",")
@@ -266,7 +305,7 @@ export default function CommunityHome() {
                 <h3 className="text-xl font-semibold text-gray-800 mb-2">
                   ईमेल
                 </h3>
-                <p className="text-gray-600">admin@kvls.com</p>
+                <p className="text-gray-600">kokan.vibhagiy.lohar.samaj@gmail.com</p>
               </div>
 
               {/* Address Card */}
@@ -328,14 +367,14 @@ export default function CommunityHome() {
             <p className="text-sm">
               Designed & Developed by{" "}
               <span className="text-blue-400 font-semibold hover:text-blue-300 transition">
-                JS TechMentor Solutions
+                Mrs. Jyoti Hiren Shah. JS TechMentor Solutions. Contact Us: 8956035803 /8600054842 , Email : jk.shah1582@gmail.com
               </span>
             </p>
-            <img
+            {/* <img
                 src="./images/JSTechMentorSolutions.png"
                 alt="JSTechmentorSolutions"
                 className="w-full h-[200px] object-contain rounded-2xl shadow-2xl transform group-hover:scale-105 transition duration-500"
-              />
+              /> */}
           </div>
           
         </footer>
