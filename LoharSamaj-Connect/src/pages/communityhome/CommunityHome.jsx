@@ -335,14 +335,14 @@ export default function CommunityHome() {
             <p className="text-sm">
               Designed & Developed by{" "}
               <span className="text-blue-400 font-semibold hover:text-blue-300 transition">
-                JS TechMentor Solutions
+                Mrs. Jyoti Hiren Shah. JS TechMentor Solutions. Contact Us: 8956035803 /8600054842 , Email : jk.shah1582@gmail.com
               </span>
             </p>
-            <img
+            {/* <img
                 src="./images/JSTechMentorSolutions.png"
                 alt="JSTechmentorSolutions"
                 className="w-full h-[200px] object-contain rounded-2xl shadow-2xl transform group-hover:scale-105 transition duration-500"
-              />
+              /> */}
           </div>
           
         </footer>
