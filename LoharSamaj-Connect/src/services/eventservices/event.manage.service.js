@@ -5,7 +5,7 @@ export const getUpcommingEvents = async () => {
     .from("event_master")
     .select(`*`)
     .eq("event_status", true)
-    .order("event_date", { ascending: true });
+    .order("event_date", { ascending: false });
 
   if (error) {
     return [];
@@ -102,6 +102,18 @@ export async function uploadEventPhotos(filePath, file) {
 
   if (uploadError) throw uploadError;
   return true;
+}
+
+export async function changeEventImpStatus(eventID, currentStatus) {
+  const { data, error: dbError } = await supabase
+    .from("event_master")
+    .update({ event_imp: !currentStatus })
+    .eq("event_id", eventID)
+    .select()
+    .single();
+
+  if (dbError) throw new Error(dbError.message);
+  return data;
 }
 
 export async function removePhotosOfDeletedEvent(eventId) {
