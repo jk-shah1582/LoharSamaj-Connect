@@ -46,7 +46,7 @@ export const getMemberBasicInfo = async (from, to) => {
 };
 
 export const getInactiveMemberInfo = async (from, to, divId) => {
-  
+  //console.log(`Fetching inactive members from ${from} to ${to} for division ID: ${divId}`);
   const { data, error } = await supabase
   .from("member_profile")
   .select(`
@@ -64,7 +64,7 @@ export const getInactiveMemberInfo = async (from, to, divId) => {
     console.error("ERROR fetching member basic info:", error.message, error);
     return null;
   }
- // console.log("Inactive members : ",data);
+  //console.log("Inactive members : ",data);
   return data;
 };
 

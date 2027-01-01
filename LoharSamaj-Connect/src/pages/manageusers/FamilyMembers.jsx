@@ -4,6 +4,8 @@ import { useAuth } from "../../context/AuthContext";
 import { getFamilyIdByMemberId } from "../../services/memberservice/member.profile.service";
 import MemberDetails from "../dashboard/MemberDetails.jsx";
 import EditFamMember from "./EditFamMember.jsx";
+import ConfirmDialog from "../../component/ConfirmationDialog.jsx";
+import { updateMatrimonyServiceStatus } from "../../services/memberservice/updateprofile.js";
 
 export default function FamilyMembers({profileId=null}) {
   const [familyMemberList, setFamilyMemberList] = useState([]);
@@ -11,6 +13,7 @@ export default function FamilyMembers({profileId=null}) {
   const [selectedMember, setSelectedMember] = useState(null);
   const [selectedAction, setSelectedAction] = useState(null);
   const [familyId, setFamilyId] = useState(null);
+  const [matrimonyMember, setMatrimonyMember] = useState(null);
 
   const fetchFamilyMembers = async () => {
    // console.log("InSide FamilyMemebers - profileID:", profileId);
@@ -24,9 +27,26 @@ export default function FamilyMembers({profileId=null}) {
       setFamilyId(familyIdValue);
       const members = await getFamilyMembers(familyIdValue, userId);
       setFamilyMemberList(members);
-      //console.log("FamilyMembers - Fetched family members:", members);
+     // console.log("FamilyMembers - Fetched family members:", members);
     } catch (error) {
       console.error("Error fetching family members:", error);
+    }
+  };
+
+  const handleApplyForMatrimony = async () => {
+    try {
+      const registered = await updateMatrimonyServiceStatus(
+        matrimonyMember.id,
+        true,
+      );
+      if (registered) {
+        alert("This member is now registered for Matrimony!");
+      }
+    } catch (error) {
+      console.error("Matrimony registration failed:", error);
+      alert("Something went wrong");
+    } finally {
+      setMatrimonyMember(null);
     }
   };
 
@@ -144,11 +164,28 @@ export default function FamilyMembers({profileId=null}) {
                   Remove
                 </button>
                 )}
+                {profileId == null && !["married", "not specified"].includes(
+                  member.member_profile_withtranslation?.[0]?.user_maritalstatus?.toLowerCase()) && (!member.user_matrimony_service_status===true
+                ) && (
+                  <button
+                    className="px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition"
+                    onClick={() => setMatrimonyMember(member)}
+                  >
+                    Apply For Matrimony
+                  </button>
+                )}
               </div>
             </div>
           ))}
         </div>
       )}
+      <ConfirmDialog
+        open={Boolean(matrimonyMember)}
+        title="Confirm Registration"
+        message="Do you want to register this family member for Matrimonial Service?"
+        onCancel={() => setMatrimonyMember(null)}
+        onConfirm={handleApplyForMatrimony}
+      />
     </div>
   );
 }

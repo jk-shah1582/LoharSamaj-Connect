@@ -118,7 +118,7 @@ export default function MemberDetail({
 
   const handleRegisterMatrimony = async () => {
     try {
-      const res = await updateMatrimonyServiceStatus(userId, true);
+      const res = await updateMatrimonyServiceStatus(member.id, true);
       if (res) {
         alert("You are now registered for Matrimony!");
       }
