@@ -65,16 +65,16 @@ export async function updateFamilyHeadStatus(memberId, isHead) {
   return data[0].is_fam_head;
 }
 
-export async function updateMatrimonyServiceStatus(id, newStatus) {
+export async function updateMatrimonyServiceStatus(memberId, newStatus) {
   // 1️⃣ Check current status
   const { data: existingData, error: fetchError } = await supabase
     .from("member_profile")
     .select("user_matrimony_service_status")
-    .eq("user_id", id)
+    .eq("id", memberId)
     .single();
 
   if (fetchError) throw fetchError;
-
+  //console.log("Existing Data for member id:", memberId, existingData);
   // 2️⃣ If already registered
   if (existingData?.user_matrimony_service_status === true) {
     alert("You are already registered for Matrimony Service!");
@@ -84,15 +84,15 @@ export async function updateMatrimonyServiceStatus(id, newStatus) {
   const { data, error } = await supabase
     .from("member_profile")
     .update({ user_matrimony_service_status: newStatus })
-    .eq("user_id", id)
+    .eq("id", memberId)
     .select();
 
   if (error) throw error;
   console.log(
     "Matrimony service status updated:",
     data,
-    "for user_id:",
-    id,
+    "for member id:",
+    memberId,
     "newStatus:",
     newStatus,
   );
